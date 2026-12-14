@@ -1,74 +1,13 @@
 const projectsData = [
-  {
-    id: 1,
-    title: 'Personal Developer Portfolio',
-    description: 'A single page application portfolio built with React, Vite, and Tailwind CSS, with dark mode, project filtering, and live GitHub data.',
-    techStack: ['React', 'Vite', 'Tailwind CSS', 'React Router'],
-    category: 'Web Development',
-    featured: true,
-    github: 'https://github.com/mkiamoyo/Personal-Developer-Portfolio',
-    demo: 'https://mkiamoyo.github.io/Personal-Developer-Portfolio/'
-  },
-  {
-    id: 2,
-    title: 'MOBPROG Personal Portfolio',
-    description: 'A northern-lights themed portfolio built for Mobile Programming, featuring an animated intro, gallery lightbox, and guestbook.',
-    techStack: ['React', 'Vite', 'SCSS', 'JavaScript'],
-    category: 'Web Development',
-    featured: true,
-    github: 'https://github.com/mkiamoyo/Personal-Portfolio',
-    demo: '' // TODO: ilagay ang live link kung meron
-  },
-  {
-    id: 3,
-    title: 'TODO: pangalan ng WebProg project',
-    description: 'TODO: ilarawan kung ano ang ginawa mo.',
-    techStack: ['HTML', 'CSS', 'JavaScript'],
-    category: 'Web Development',
-    featured: false,
-    github: '', // TODO
-    demo: ''
-  },
-  {
-    id: 4,
-    title: 'TODO: pangalan ng USERDES project',
-    description: 'TODO: ilarawan ang disenyo, research, at prototype.',
-    techStack: ['Figma', 'UI/UX Design'],
-    category: 'Design',
-    featured: false,
-    github: '',
-    demo: '' // TODO: Figma prototype link
-  },
-  {
-    id: 5,
-    title: 'Java Application',
-    description: 'An interactive Java program developed as part of an academic final project to apply programming concepts and logical problem-solving.',
-    techStack: ['Java', 'Eclipse', 'VS Code'],
-    category: 'Programming',
-    featured: false,
-    github: '',
-    demo: ''
-  },
-  {
-    id: 6,
-    title: 'Python Application',
-    description: 'An interactive Python program developed as part of an academic final project to practice coding and problem-solving.',
-    techStack: ['Python', 'VS Code'],
-    category: 'Programming',
-    featured: false,
-    github: '',
-    demo: ''
-  },
-  {
-    id: 7,
-    title: 'RPA Automation Bot',
-    description: 'An academic automation project involving the creation of a bot using a Robotic Process Automation (RPA) system for company-related scenarios.',
-    techStack: ['Power Automate Desktop'],
-    category: 'Automation',
-    featured: false,
-    github: '',
-    demo: ''
-  }
-]
+  { id: 1, title: 'CODM Perspective', description: 'A Call of Duty: Mobile-inspired gaming blog website featuring articles, operator highlights, weapon collections, seasonal updates, and map galleries. Designed to provide an engaging browsing experience for mobile gaming enthusiasts.', techStack: ['HTML', 'CSS'], category: 'Web Development', featured: true, image: '/gallery/CODM Perspective.png', github: 'https://github.com/mkiamoyo/CODM-Inspired', demo: 'https://mkiamoyo.github.io/CODM-Inspired/' },
+  { id: 2, title: 'CraveFinds Website Prototype', description: 'A food discovery website prototype designed to provide users with an engaging way to explore food options. The project focuses on user interface design, visual consistency, navigation, and user experience principles.', techStack: ['Figma', 'UI/UX Design', 'Prototyping'], category: 'UI/UX Design', featured: true, image: '/gallery/CraveFinds Website Prototype.png', github: '', demo: 'https://www.figma.com/proto/ofhkMmmOLtugAmMsLMyXA2/CraveFinds-Website--Community-?node-id=103-605&p=f&t=neSgZ0uV0wTqdYHN-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=103%3A605' },
+  { id: 3, title: 'KRSHX.LOCAL - Local Domain Configuration', description: 'A hands-on Linux configuration activity performed using Fedora 43 in Oracle VirtualBox. The activity involved working with a custom local domain, krshx.local, displaying its corresponding IP address, and demonstrating the configured local environment through a dinosaur game.', techStack: ['Fedora 43', 'Oracle VirtualBox', 'Linux', 'Local Domain Configuration', 'IP Address Configuration'], category: 'Networking / Linux Administration', featured: true, image: '/gallery/KRSHX.jpg', github: '', demo: '' },
+  { id: 4, title: 'DC Motor Speed Control', programName: 'DCmotor_amoyo.ino', description: 'An Arduino-based project that controls the speed of a DC motor using a potentiometer. The Arduino UNO reads analog values from the potentiometer and converts them into PWM signals to adjust the motor speed. Using an L293D motor driver IC, the DC motor rotates clockwise continuously while its speed can be increased or decreased through the potentiometer.', techStack: ['Arduino UNO', 'C++', 'L293D Motor Driver', 'DC Motor', 'Potentiometer'], category: 'Hardware / IoT', featured: true, image: '/gallery/DCmotor.jpg', github: '', demo: '' },
+  { id: 5, title: 'SOS Morse Code Signal', programName: 'sos_ver2_amoyo.ino', description: 'An Arduino-based Morse code project that simulates the SOS distress signal using a piezo buzzer and pushbutton. Pressing the button activates the buzzer, which produces audible Morse code signals representing SOS through a combination of short and long sounds.', author: 'Amoyo, Mari Krisha Iana C.', techStack: ['Arduino UNO', 'C++', 'Piezo Buzzer', 'Pushbutton'], category: 'Hardware / IoT', featured: true, image: '/gallery/SOS.jpg', github: '', demo: '' },
+  { id: 6, title: 'LED Brightness Dimmer', programName: 'LEDDimmer_amoyo.ino', description: 'An Arduino project that uses a potentiometer to control LED brightness. The Arduino reads analog input values ranging from 0 to 1023 and converts them into PWM values from 0 to 255 using the map() function. The analogWrite() function then adjusts the LED brightness as the potentiometer is rotated.', techStack: ['Arduino UNO', 'C++', 'LED', 'Potentiometer', 'PWM'], category: 'Hardware / IoT', featured: true, image: '/gallery/LEDDimmer.jpg', github: '', demo: '' },
+  { id: 7, title: 'STRIDE - Smart Travel, Route, & Income Data Engine', description: 'A Python-based travel expense and route tracking application that allows users to manage travel budgets, record trips, monitor transportation expenses, search trip records, and receive savings feedback. It implements data structures and algorithms including a custom Hash Table, Queue, Linear Search, and Sorting Algorithm.', techStack: ['Python', 'Data Structures', 'Queue', 'Hash Table', 'Linear Search', 'Sorting Algorithm'], category: 'Programming', featured: true, image: '/gallery/STRIDE.png', github: '', demo: '' },
+  { id: 8, title: 'Little Chefs - Ingredient Discovery Game', description: 'An interactive Java console game where players combine different ingredients to discover new recipes. It features pantry management, recipe discovery, player progression, ranking, hints, and ingredient management while demonstrating object-oriented programming concepts such as encapsulation, classes, objects, and ArrayList.', techStack: ['Java', 'Object-Oriented Programming', 'Encapsulation', 'ArrayList'], category: 'Programming', featured: true, image: '/gallery/Little Chefs.png', github: '', demo: '' },
+  { id: 9, title: 'XYZ Company - Invoice Processing Automation', description: 'An automated invoice processing solution developed using Microsoft Power Automate Desktop as a Final Examination project. The bot processes vendor invoices stored in SharePoint, calculates total invoice amounts for each vendor, and automatically deducts the subtotals from their outstanding balances. It updates vendor records, including current balances and last update dates. The automation also implements bonus exception-handling features for missing vendor records, blank invoice amounts, invalid file formats, SharePoint access issues, and negative resulting balances. Invalid records are transferred to a dedicated Excel worksheet for tracking.', techStack: ['Microsoft Power Automate Desktop', 'Microsoft Excel', 'SharePoint', 'Robotic Process Automation'], category: 'Automation', featured: true, image: '/gallery/RPA.png', github: '', demo: '' }
+];
 
-export default projectsData
+export default projectsData;
