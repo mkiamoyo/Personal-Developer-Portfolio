@@ -45,7 +45,3 @@ Pushing to the `personal-profile` branch triggers the GitHub Actions workflow in
 ## Resources
 
 React, Vite, Tailwind CSS, React Router, react-icons, Google Fonts.
-
-## Note
-
-This project is a WebProg recreation based on my earlier MOBPROG portfolio: https://github.com/mkiamoyo/Personal-Portfolio
