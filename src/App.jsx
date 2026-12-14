@@ -21,7 +21,6 @@ import { ThemeContext } from './context/ThemeContext'
 import Intro from './components/Intro'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import LegacyBadge from './components/LegacyBadge'
 
 import './App.css'
 import './Theme.css'
@@ -106,7 +105,6 @@ const AppContent = () => {
 
         <a href="#main-content" className="skip-link">Skip to content</a>
 
-        <LegacyBadge />
         <Navbar onReplayIntro={replayIntro} />
 
         <main id="main-content">

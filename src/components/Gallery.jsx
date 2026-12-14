@@ -1,10 +1,8 @@
-/* eslint-disable react-refresh/only-export-components */
 import { useState, useMemo, useCallback, useEffect, useTransition } from 'react'
 
 import PageHeader from './PageHeader'
 import GalleryCard from './GalleryCard'
 import Modal from './Modal'
-import withLogger from '../hoc/withLogger'
 import galleryImages, { galleryCategories } from '../data/galleryData'
 
 import './Gallery.css'
@@ -113,4 +111,4 @@ const Gallery = () => {
   )
 }
 
-export default withLogger(Gallery, 'Gallery')
+export default Gallery

@@ -1,7 +1,5 @@
-/* eslint-disable react-refresh/only-export-components */
 import SkillCard from './SkillCard'
 import skillsData from '../data/skillsData'
-import withLogger from '../hoc/withLogger'
 
 const Skills = () => (
   <section id="skills">
@@ -25,4 +23,4 @@ const Skills = () => (
   </section>
 )
 
-export default withLogger(Skills, 'Skills')
+export default Skills
