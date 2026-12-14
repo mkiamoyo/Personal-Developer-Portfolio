@@ -1,20 +1,5 @@
 import { useState, useRef, useId, forwardRef } from 'react'
 
-// Reusable input with forwardRef (label is linked with useId)
-const FormInput = forwardRef(({ label, id, ...props }, ref) => {
-  const autoId = useId()
-  const inputId = id ?? autoId
-
-  return (
-    <div className="form-field">
-      <label htmlFor={inputId}>{label}</label>
-      <input id={inputId} ref={ref} {...props} />
-    </div>
-  )
-})
-
-FormInput.displayName = 'FormInput'
-
 const EMPTY_FORM = {
   name: '',
   email: '',
@@ -26,11 +11,60 @@ const EMPTY_FORM = {
 
 const RATINGS = ['Excellent', 'Good', 'Needs improvement']
 
+const inputClass =
+  'w-full rounded-lg border border-slate-300 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-apc-gold focus:ring-2 focus:ring-apc-gold/40 aria-[invalid=true]:border-red-500 dark:border-white/15 dark:bg-white/5 dark:text-white'
+const labelClass =
+  'mb-2 block text-xs font-semibold uppercase tracking-widest text-apc-blue dark:text-aurora'
+const errorClass = 'mt-2 text-sm text-red-600 dark:text-red-400'
+
+// Client-side validation
+const validate = ({ name, email, category, rating, message }) => {
+  const errors = {}
+  if (name.trim().length < 2) errors.name = 'Please enter your name (at least 2 characters).'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Please enter a valid email address.'
+  if (!category) errors.category = 'Please select a message type.'
+  if (!rating) errors.rating = 'Please rate the portfolio.'
+  if (message.trim().length < 10) errors.message = 'Your message must be at least 10 characters.'
+  return errors
+}
+
+// Reusable input with forwardRef (label linked with useId, shows its own error)
+const FormInput = forwardRef(({ label, id, error, ...props }, ref) => {
+  const autoId = useId()
+  const inputId = id ?? autoId
+  const errorId = `${inputId}-error`
+
+  return (
+    <div>
+      <label htmlFor={inputId} className={labelClass}>
+        {label}
+      </label>
+      <input
+        id={inputId}
+        ref={ref}
+        className={inputClass}
+        aria-invalid={error ? 'true' : 'false'}
+        aria-describedby={error ? errorId : undefined}
+        {...props}
+      />
+      {error && (
+        <p id={errorId} role="alert" className={errorClass}>
+          {error}
+        </p>
+      )}
+    </div>
+  )
+})
+
+FormInput.displayName = 'FormInput'
+
 const ContactForm = () => {
   const nameInputRef = useRef(null)
   const nextEntryId = useRef(1)
 
   const [formData, setFormData] = useState(EMPTY_FORM)
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState('')
   const [entries, setEntries] = useState([]) // session only - nothing is saved
 
   const handleChange = (e) => {
@@ -40,32 +74,26 @@ const ContactForm = () => {
       ...prevData,
       [name]: type === 'checkbox' ? checked : value
     }))
+    setErrors((prev) => ({ ...prev, [name]: undefined })) // clear error while typing
+    setStatus('')
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const { name, email, category, rating, message, subscribe } = formData
-
-    alert(`Thank you, ${name}!
-
-Your message has been submitted.
-
-Email: ${email}
-Type: ${category}
-Portfolio rating: ${rating}
-Agreed to be contacted: ${subscribe ? 'Yes' : 'No'}
-
-Message: ${message}`)
+    const found = validate(formData)
+    setErrors(found)
+    if (Object.keys(found).length > 0) return
 
     setEntries((prev) => [{ id: nextEntryId.current++, ...formData }, ...prev])
+    setStatus(`Thank you, ${formData.name}! Your message was added to the guestbook below.`)
     setFormData(EMPTY_FORM)
     nameInputRef.current?.focus()
   }
 
   return (
     <>
-      <form className="contact-form" onSubmit={handleSubmit}>
+      <form className="max-w-2xl space-y-6" onSubmit={handleSubmit} noValidate>
         <FormInput
           ref={nameInputRef}
           label="Your Name"
@@ -75,7 +103,7 @@ Message: ${message}`)
           value={formData.name}
           onChange={handleChange}
           autoComplete="name"
-          required
+          error={errors.name}
         />
 
         <FormInput
@@ -86,18 +114,20 @@ Message: ${message}`)
           value={formData.email}
           onChange={handleChange}
           autoComplete="email"
-          required
+          error={errors.email}
         />
 
-        <div className="form-field">
-          <label htmlFor="category">Message Type</label>
-
+        <div>
+          <label htmlFor="category" className={labelClass}>
+            Message Type
+          </label>
           <select
             id="category"
             name="category"
             value={formData.category}
             onChange={handleChange}
-            required
+            className={inputClass}
+            aria-invalid={errors.category ? 'true' : 'false'}
           >
             <option value="">Select a type</option>
             <option value="Guestbook Comment">Guestbook Comment</option>
@@ -105,31 +135,42 @@ Message: ${message}`)
             <option value="Collaboration">Collaboration</option>
             <option value="Project Inquiry">Project Inquiry</option>
           </select>
+          {errors.category && (
+            <p role="alert" className={errorClass}>
+              {errors.category}
+            </p>
+          )}
         </div>
 
-        <fieldset className="form-field">
-          <legend>How would you rate this portfolio?</legend>
+        <fieldset>
+          <legend className={labelClass}>How would you rate this portfolio?</legend>
 
-          <div className="form-options">
-            {RATINGS.map((option, index) => (
-              <label key={option}>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {RATINGS.map((option) => (
+              <label key={option} className="flex cursor-pointer items-center gap-2 text-sm">
                 <input
                   type="radio"
                   name="rating"
                   value={option}
                   checked={formData.rating === option}
                   onChange={handleChange}
-                  required={index === 0}
+                  className="h-4 w-4 accent-apc-gold"
                 />
                 {option}
               </label>
             ))}
           </div>
+          {errors.rating && (
+            <p role="alert" className={errorClass}>
+              {errors.rating}
+            </p>
+          )}
         </fieldset>
 
-        <div className="form-field">
-          <label htmlFor="message">Your Message</label>
-
+        <div>
+          <label htmlFor="message" className={labelClass}>
+            Your Message
+          </label>
           <textarea
             id="message"
             name="message"
@@ -137,38 +178,62 @@ Message: ${message}`)
             rows="5"
             value={formData.message}
             onChange={handleChange}
-            required
+            className={inputClass}
+            aria-invalid={errors.message ? 'true' : 'false'}
           />
+          {errors.message && (
+            <p role="alert" className={errorClass}>
+              {errors.message}
+            </p>
+          )}
         </div>
 
-        <div className="form-field checkbox-field">
-          <label>
-            <input
-              type="checkbox"
-              name="subscribe"
-              checked={formData.subscribe}
-              onChange={handleChange}
-            />
-            I agree to be contacted regarding my message.
-          </label>
-        </div>
+        <label className="flex cursor-pointer items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            name="subscribe"
+            checked={formData.subscribe}
+            onChange={handleChange}
+            className="h-4 w-4 accent-apc-gold"
+          />
+          I agree to be contacted regarding my message.
+        </label>
 
-        <button type="submit" className="btn-primary">
+        <button
+          type="submit"
+          className="rounded-lg bg-apc-gold px-6 py-3 font-semibold text-slate-900 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aurora"
+        >
           Send Message ↗
         </button>
+
+        {status && (
+          <p
+            role="status"
+            className="rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm text-green-700 dark:text-green-300"
+          >
+            {status}
+          </p>
+        )}
       </form>
 
       {entries.length > 0 && (
-        <div className="guest-entries">
-          <h2>Guestbook entries</h2>
-          <p className="guest-note">Shown for this visit only. Nothing is saved.</p>
+        <div className="mt-14 max-w-2xl">
+          <h2 className="font-[Playfair_Display] text-2xl font-bold">Guestbook entries</h2>
+          <p className="mb-5 mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Shown for this visit only. Nothing is saved.
+          </p>
 
-          <ul>
+          <ul className="grid gap-4">
             {entries.map((entry) => (
-              <li key={entry.id}>
+              <li
+                key={entry.id}
+                className="rounded-xl border border-slate-200 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5"
+              >
                 <strong>{entry.name}</strong>
-                <span>{entry.category} · {entry.rating}</span>
-                <p>{entry.message}</p>
+                <span className="mb-2 mt-1 block text-xs text-apc-gold">
+                  {entry.category} · {entry.rating}
+                </span>
+                <p className="leading-relaxed text-slate-600 dark:text-slate-300">{entry.message}</p>
               </li>
             ))}
           </ul>
