@@ -52,7 +52,7 @@ const ProjectCard = ({
         {title}
       </h3>
 
-      <p className="flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="flex-1 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         {description}
       </p>
 

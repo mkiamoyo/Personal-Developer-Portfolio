@@ -105,7 +105,7 @@ const Projects = () => {
 
       <Modal isOpen={!!selectedProject} onClose={handleCloseModal} title={selectedProject?.title}>
         {selectedProject && (
-          <div className="space-y-3 leading-relaxed">
+          <div className="space-y-3 text-justify leading-relaxed hyphens-auto">
             {selectedProject.image && (
               <img
                 src={imageSrc(selectedProject.image)}
@@ -138,7 +138,7 @@ const Projects = () => {
             )}
 
             {(selectedProject.github || selectedProject.demo) && (
-              <p className="flex flex-wrap gap-5 pt-2">
+              <p className="flex flex-wrap gap-5 pt-2 text-left">
                 {selectedProject.github && (
                   <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     View Code ↗
