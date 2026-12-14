@@ -1,6 +1,10 @@
 const linkClass =
   'text-sm font-semibold text-apc-blue underline-offset-4 hover:underline dark:text-aurora'
 
+// Adds the GitHub Pages base path and encodes spaces in filenames
+const imageSrc = (path) =>
+  encodeURI(`${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`)
+
 const ProjectCard = ({
   title,
   description,
@@ -25,9 +29,9 @@ const ProjectCard = ({
       {image && (
         <div className="w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-white/5">
           <img
-            src={image}
+            src={imageSrc(image)}
             alt={`${title} project preview`}
-            className="h-48 w-full object-cover transition duration-300 hover:scale-105"
+            className="h-48 w-full object-cover object-top transition duration-300 hover:scale-105"
             loading="lazy"
             onError={(e) => {
               e.currentTarget.style.display = 'none'
