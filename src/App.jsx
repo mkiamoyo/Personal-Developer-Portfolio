@@ -33,7 +33,6 @@ const SkillsPage = lazy(() => import('./pages/SkillsPage.jsx'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
-const CreditsPage = lazy(() => import('./pages/CreditsPage'))
 
 const PAGE_TITLES = {
   '/': 'Home',
@@ -41,8 +40,7 @@ const PAGE_TITLES = {
   '/skills': 'Skills',
   '/projects': 'Projects',
   '/gallery': 'Gallery',
-  '/contact': 'Contact & Guestbook',
-  '/credits': 'Resources & Credits'
+  '/contact': 'Contact & Guestbook'
 }
 
 const LoadingScreen = () => (
@@ -120,7 +118,6 @@ const AppContent = () => {
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/credits" element={<CreditsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

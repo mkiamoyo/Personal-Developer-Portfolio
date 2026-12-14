@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Hero from '../components/Hero'
 import PreviewSection from '../components/PreviewSection'
 import ProjectCard from '../components/ProjectCard'
+import SkillCard from '../components/SkillCard'
 import GalleryCard from '../components/GalleryCard'
 import Reveal from '../components/Reveal'
 
@@ -19,6 +20,8 @@ const STATS = [
   { id: 3, value: String(projectsData.length), label: 'Projects' },
   { id: 4, value: String(galleryImages.length), label: 'Photos' }
 ]
+
+const featuredProjects = projectsData.filter((project) => project.featured).slice(0, 2)
 
 const Home = () => {
   const navigate = useNavigate()
@@ -74,17 +77,9 @@ const Home = () => {
         to="/skills"
         linkText="See all skills"
       >
-        <div className="skills-grid">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {skillsData.slice(0, 2).map(({ id, category, skills }) => (
-            <div className="skill-card" key={id}>
-              <h3>{category}</h3>
-
-              <div className="skill-tags">
-                {skills.map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-            </div>
+            <SkillCard key={id} category={category} skills={skills} />
           ))}
         </div>
       </PreviewSection>
@@ -97,8 +92,8 @@ const Home = () => {
         to="/projects"
         linkText="View all projects"
       >
-        <div className="project-grid">
-          {projectsData.slice(0, 2).map((project) => (
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {featuredProjects.map((project) => (
             <ProjectCard
               key={project.id}
               {...project}
