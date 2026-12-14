@@ -1,5 +1,5 @@
-
 /* eslint-disable react-refresh/only-export-components */
+import SkillCard from './SkillCard'
 import skillsData from '../data/skillsData'
 import withLogger from '../hoc/withLogger'
 
@@ -17,17 +17,9 @@ const Skills = () => (
       projects, and hands-on learning experiences.
     </p>
 
-    <div className="skills-grid">
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {skillsData.map(({ id, category, skills }) => (
-        <div className="skill-card" key={id}>
-          <h3>{category}</h3>
-
-          <div className="skill-tags">
-            {skills.map((skill) => (
-              <span key={skill}>{skill}</span>
-            ))}
-          </div>
-        </div>
+        <SkillCard key={id} category={category} skills={skills} />
       ))}
     </div>
   </section>

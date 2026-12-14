@@ -1,4 +1,11 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-apc-gold: #F2A900;
+  --color-apc-blue: #003366;
+  --color-aurora: #48D6B0;
+}
 
 /* Global Styles */
 * {
