@@ -2,7 +2,7 @@
 import {
   createContext,
   useContext,
-  useReducer,
+  useState,
   useEffect,
   useCallback,
   useMemo
@@ -12,63 +12,44 @@ const STORAGE_KEY = 'portfolio-theme'
 
 export const ThemeContext = createContext(null)
 
-// Personal research feature: remember the visitor's theme with localStorage
-const getInitialState = () => {
+// Read the saved preference from localStorage (default: dark)
+const getInitialDarkMode = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === 'light') return { darkMode: false }
-    if (saved === 'dark') return { darkMode: true }
+    if (saved === 'light') return false
+    if (saved === 'dark') return true
   } catch {
     // storage unavailable (private mode) - fall back to default
   }
-  return { darkMode: true }
+  return true
 }
 
-// THEME REDUCER
-function themeReducer(state, action) {
-  switch (action.type) {
-    case 'TOGGLE_THEME':
-      return { ...state, darkMode: !state.darkMode }
-    case 'SET_DARK':
-      return { ...state, darkMode: true }
-    case 'SET_LIGHT':
-      return { ...state, darkMode: false }
-    default:
-      return state
-  }
-}
-
-// THEME PROVIDER (uses props.children)
 export function ThemeProvider({ children }) {
-  const [state, dispatch] = useReducer(themeReducer, undefined, getInitialState)
+  // useState + useEffect + localStorage (persistent dark / light mode)
+  const [darkMode, setIsDark] = useState(getInitialDarkMode)
 
   useEffect(() => {
-    const mode = state.darkMode ? 'dark' : 'light'
+    const mode = darkMode ? 'dark' : 'light'
     document.documentElement.setAttribute('data-theme', mode)
     try {
       localStorage.setItem(STORAGE_KEY, mode)
     } catch {
       // ignore
     }
-  }, [state.darkMode])
+  }, [darkMode])
 
-  const toggleTheme = useCallback(() => dispatch({ type: 'TOGGLE_THEME' }), [])
-  const setDarkMode = useCallback(() => dispatch({ type: 'SET_DARK' }), [])
-  const setLightMode = useCallback(() => dispatch({ type: 'SET_LIGHT' }), [])
+  const toggleTheme = useCallback(() => setIsDark((previous) => !previous), [])
+  const setDarkMode = useCallback(() => setIsDark(true), [])
+  const setLightMode = useCallback(() => setIsDark(false), [])
 
   const contextValue = useMemo(
-    () => ({ darkMode: state.darkMode, toggleTheme, setDarkMode, setLightMode }),
-    [state.darkMode, toggleTheme, setDarkMode, setLightMode]
+    () => ({ darkMode, toggleTheme, setDarkMode, setLightMode }),
+    [darkMode, toggleTheme, setDarkMode, setLightMode]
   )
 
-  return (
-    <ThemeContext.Provider value={contextValue}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  return <ThemeContext.Provider value={contextValue}>{children}</ThemeContext.Provider>
 }
 
-// CUSTOM THEME HOOK
 export function useTheme() {
   const context = useContext(ThemeContext)
   if (!context) {
