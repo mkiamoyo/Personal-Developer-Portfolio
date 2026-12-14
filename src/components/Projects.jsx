@@ -8,6 +8,10 @@ const FILTERS = ['All', ...new Set(projectsData.map((project) => project.categor
 
 const linkClass = 'font-semibold underline underline-offset-4 hover:opacity-80'
 
+// Adds the GitHub Pages base path and encodes spaces in filenames
+const imageSrc = (path) =>
+  encodeURI(`${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`)
+
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeFilter, setActiveFilter] = useState('All')
@@ -102,6 +106,17 @@ const Projects = () => {
       <Modal isOpen={!!selectedProject} onClose={handleCloseModal} title={selectedProject?.title}>
         {selectedProject && (
           <div className="space-y-3 leading-relaxed">
+            {selectedProject.image && (
+              <img
+                src={imageSrc(selectedProject.image)}
+                alt={`${selectedProject.title} project preview`}
+                className="max-h-72 w-full rounded-xl object-cover object-top"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none'
+                }}
+              />
+            )}
+
             <p>{selectedProject.description}</p>
             <p>
               <strong>Technologies:</strong> {selectedProject.techStack.join(', ')}
@@ -109,6 +124,18 @@ const Projects = () => {
             <p>
               <strong>Category:</strong> {selectedProject.category}
             </p>
+
+            {selectedProject.programName && (
+              <p>
+                <strong>Program:</strong> {selectedProject.programName}
+              </p>
+            )}
+
+            {selectedProject.author && (
+              <p>
+                <strong>Author:</strong> {selectedProject.author}
+              </p>
+            )}
 
             {(selectedProject.github || selectedProject.demo) && (
               <p className="flex flex-wrap gap-5 pt-2">
@@ -119,7 +146,7 @@ const Projects = () => {
                 )}
                 {selectedProject.demo && (
                   <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    Live Demo ↗
+                    {selectedProject.demoLabel ?? 'Live Demo'} ↗
                   </a>
                 )}
               </p>
