@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 
 const SOCIALS = [
@@ -11,11 +10,6 @@ const Footer = () => (
   <footer className="mt-20 flex flex-col items-center gap-4 border-t border-slate-200 px-6 py-8 text-center text-sm text-slate-600 dark:border-white/10 dark:text-slate-300 sm:flex-row sm:justify-between sm:text-left">
     <div className="space-y-1">
       <p>© {new Date().getFullYear()} Mari Krisha Iana Amoyo. All Rights Reserved.</p>
-      <p>
-        <Link to="/credits" className="underline-offset-4 hover:underline">
-          Resources &amp; Credits
-        </Link>
-      </p>
     </div>
 
     <ul className="flex items-center gap-3">
