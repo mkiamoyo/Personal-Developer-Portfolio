@@ -110,7 +110,7 @@ const Projects = () => {
               <img
                 src={imageSrc(selectedProject.image)}
                 alt={`${selectedProject.title} project preview`}
-                className="max-h-72 w-full rounded-xl object-cover object-top"
+                className="h-auto max-h-[70vh] w-full rounded-xl bg-black/20 object-contain"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'
                 }}
